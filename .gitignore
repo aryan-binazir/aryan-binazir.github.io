@@ -60,3 +60,5 @@ __pycache__/
 !images/**/*.jpg
 !images/**/*.png
 !images/**/*.svg
+!assets/**/*.mp4
+!images/**/*.webp

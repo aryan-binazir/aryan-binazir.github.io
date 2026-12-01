@@ -85,10 +85,17 @@
       @keyframes cycle-first { 0%, 33.3% { opacity: 1; } 37.3%, 96% { opacity: 0; } 100% { opacity: 1; } }
       @keyframes dot { 0%, 33.3% { background: rgba(255, 255, 255, 0.85); } 37.3%, 100% { background: rgba(255, 255, 255, 0.25); } }
       .card .media > svg { display: block; width: 100%; height: 100%; }
-      .card.wide.ride .media { aspect-ratio: 8 / 5; }
-      .herdr text{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:23px;fill:#C0CAF5;white-space:pre}
-      .herdr .dim{fill:#737AA2}.herdr .num{fill:#7AA2F7}.herdr .b{font-weight:700}
-      .herdr .hint{font-size:19px}
+      .card.full { grid-column: 1 / -1; }
+      .card.full .txt { display: grid; grid-template-columns: 5fr 7fr; gap: 0 56px; padding: 28px; }
+      .card.full .body { grid-row: span 2; }
+      .card.full .go { align-self: end; }
+      .card.full p { text-wrap: pretty; }
+      .card.full p:first-child { margin-top: 0; }
+      .herdr .media { position: relative; aspect-ratio: 1916 / 1230; background: #0C0D0F; }
+      .herdr video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .3s; }
+      .herdr video.on { opacity: 1; }
+      .keys { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; list-style: none; font-size: 13px; color: var(--muted); }
+      .keys kbd { display: inline-block; min-width: 22px; margin-right: 7px; padding: 2px 6px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 6px; background: #1B1D21; color: var(--ink); font: 500 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; text-align: center; }
       .rhr text{font-family:"Onest",system-ui,sans-serif;fill:#C3C7CD}
       .rhr .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
       .triage .media { aspect-ratio: 8 / 5; display: grid; place-items: center; padding: 20px; background: #141518; }
@@ -119,6 +126,8 @@
         .card.wide { display: flex; }
         .card.wide .media { order: 0; border-left: 0; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 10; }
         .card.wide .txt { padding: 26px 28px 28px; }
+        .card.full .txt { display: block; padding: 26px 28px 28px; }
+        .card.full .head { margin-bottom: 12px; }
       }
       @media (max-width: 760px) {
         .wrap { padding: 0 20px; }
@@ -129,6 +138,7 @@
         .hero p { font-size: 17px; }
         .grid { grid-template-columns: 1fr; padding-bottom: 80px; }
         .triage .media { aspect-ratio: 8 / 5; padding: 8px; }
+        .herdr .media { aspect-ratio: 1116 / 1230; }
         .flow text { font-size: 15px; }
         .flow .name { font-size: 13px; }
         footer .wrap { flex-direction: column; gap: 12px; }
@@ -214,6 +224,33 @@
               <div class="go">Case study</div>
             </div>
           </a>
+          <a class="card full herdr" href="https://github.com/aryan-binazir/herdr-triage" target="_blank" rel="noopener noreferrer">
+            <div class="media">
+              <picture>
+                <source media="(max-width: 760px)" srcset="images/herdr-triage-narrow.webp" width="1116" height="1230" />
+                <img src="images/herdr-triage.webp" width="1916" height="1230" loading="lazy" alt="herdr-triage running inside Herdr: the triage picker open over an agent's pane, listing the threads that need attention first (done, idle, blocked), with working, snoozed and settled threads in collapsed sections below." />
+              </picture>
+              <video muted loop playsinline preload="none" aria-hidden="true" data-wide="assets/video/herdr-triage.mp4" data-narrow="assets/video/herdr-triage-narrow.mp4"></video>
+            </div>
+            <div class="txt">
+              <div class="head">
+                <h3>herdr-triage</h3>
+                <div class="tech">Rust · Herdr plugin · MCP server · Open source</div>
+              </div>
+              <div class="body">
+                <p>An inbox for coding agents. When a dozen run at once, the ones that need you sit on top: settle a finished thread, snooze one that can wait, pin or mark unread, and reopen any of them later with its conversation intact.</p>
+                <p>It also ships an MCP server, so one agent can start, message and triage the others.</p>
+                <ul class="keys" aria-label="Picker keys">
+                  <li><kbd>s</kbd>settle</li>
+                  <li><kbd>z</kbd>snooze</li>
+                  <li><kbd>u</kbd>unread</li>
+                  <li><kbd>p</kbd>pin</li>
+                  <li><kbd>enter</kbd>reopen</li>
+                </ul>
+              </div>
+              <div class="go">GitHub</div>
+            </div>
+          </a>
           <a class="card" href="https://github.com/aryan-binazir/pi-extensions" target="_blank" rel="noopener noreferrer">
             <div class="media cycle">
               <img src="images/pi-guardian.jpg" alt="Guardian approving tests and an edit, then rejecting a force-push to main" loading="lazy" />
@@ -228,31 +265,7 @@
               <div class="go">GitHub</div>
             </div>
           </a>
-          <a class="card" href="https://github.com/aryan-binazir/herdr-triage" target="_blank" rel="noopener noreferrer">
-            <div class="media"><svg class="herdr" viewBox="0 0 1200 750" role="img" aria-label="herdr-triage picker: settling a finished thread, snoozing an idle one for three hours, and marking an unread thread as read.">
-  <rect width="1200" height="750" fill="#16161E"/>
-  <rect x="22" y="20" width="1156" height="710" fill="#1E1F2E" stroke="#7AA2F7" stroke-width="2"/>
-  <rect x="34" y="8" width="96" height="26" fill="#16161E"/><text x="38" y="28" class="num">Agents</text>
-  <rect x="48" y="50" width="1104" height="54" rx="6" fill="none" stroke="#4A4E69" stroke-width="2"/>
-  <text x="68" y="85" class="dim" font-style="italic">❱ / to search</text><text x="1112" y="85" class="dim" text-anchor="end" id="h-count">10</text>
-  <text x="66" y="160" class="dim">#</text><text x="132" y="160" class="dim">Thread</text>
-  <text x="650" y="160" class="dim">Workspace</text><text x="878" y="160" class="dim">Agent</text><text x="990" y="160" class="dim">Status</text>
-  <path d="M42 178H1158" stroke="#3B3E57" stroke-width="2"/>
-  <g id="h-sel"><rect x="42" y="0" width="1116" height="36" fill="#414868"/><rect x="42" y="0" width="4" height="36" fill="#7AA2F7"/></g>
-  <g id="h-rows"></g>
-  <g id="h-sections"></g>
-  <path d="M42 672H1158" stroke="#3B3E57" stroke-width="2"/>
-  <g id="h-foot"></g>
-  <g id="h-key" opacity="0"><rect x="1088" y="596" width="56" height="52" rx="10" fill="#2A2C40" stroke="#7AA2F7" stroke-width="2"/><text id="h-keyt" x="1116" y="631" text-anchor="middle" class="b" style="font-size:24px;fill:#C0CAF5">s</text></g>
-</svg></div>
-            <div class="txt">
-              <h3>herdr-triage</h3>
-              <div class="tech">Rust · Open source</div>
-              <p>Triage for running many coding agents at once: settle, snooze, mark unread or pin each thread, and resume any of them with the conversation intact.</p>
-              <div class="go">GitHub</div>
-            </div>
-          </a>
-          <a class="card wide ride" href="https://github.com/aryan-binazir/ride-home-router" target="_blank" rel="noopener noreferrer">
+          <a class="card ride" href="https://github.com/aryan-binazir/ride-home-router" target="_blank" rel="noopener noreferrer">
             <div class="media"><svg class="rhr" viewBox="0 0 1200 750" role="img" aria-label="Ride Home Router planning dropoff routes: a bearing sweep groups households by direction, routes are drawn for four drivers, and local search moves one household to shorten the longest detour.">
   <rect width="1200" height="750" fill="#0E1013"/>
   <g id="r-grid" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="2" fill="none"></g>
@@ -433,102 +446,24 @@
         }).observe(el);
       }
       (() => {
-  const NS = "http://www.w3.org/2000/svg";
-  const $ = id => document.getElementById(id);
-  const SPIN = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏";
-  const C = { work: "#E0AF68", block: "#F7768E", idle: "#9ECE6A", done: "#73DACA", dim: "#737AA2" };
-  const ROWS = {
-    hook:    { t: "add webhook retries", ws: "mobile · api", ag: "claude", st: "blocked <1m", c: C.block, icon: "◉" },
-    dark:    { t: "spike dark mode toggle", ws: "sandbox", ag: "codex", st: "idle <1m", c: C.dim, icon: "✓", ic: C.idle },
-    docs:    { t: "docs pass", ws: "mobile · web", ag: "pi", st: "unread", c: C.done, icon: "●", bold: true },
-    flaky:   { t: "fix flaky checkout test", ws: "web-app", ag: "codex", st: "done <1m", c: C.done, icon: "●", bold: true },
-  };
-  const docsRead = { ...ROWS.docs, st: "done <1m", bold: false };
-  const FOOT = [["enter", "focus"], ["j/k", "move"], ["s", "settle"], ["z", "snooze"], ["u", "unread"], ["p", "pin"], ["U", "undo"], ["q", "close"]];
-  const SNOOZE = [["1", "1h"], ["2", "3h"], ["3", "today 18:00"], ["4", "tomorrow 09:00"], ["esc", "cancel"]];
-  const ALL = ["hook", "dark", "docs", "flaky"];
-  // state timeline: rows shown, cursor row id, footer mode, counts, key pressed
-  const S = [
-    { t: 0,    rows: ALL, cur: "hook", snz: 1, stl: 2 },
-    { t: 1.4,  rows: ALL, cur: "dark", snz: 1, stl: 2, key: "j" },
-    { t: 2.0,  rows: ALL, cur: "docs", snz: 1, stl: 2, key: "j" },
-    { t: 2.6,  rows: ALL, cur: "flaky", snz: 1, stl: 2, key: "j" },
-    { t: 3.6,  rows: ["hook", "dark", "docs"], cur: "hook", snz: 1, stl: 3, key: "s" },
-    { t: 4.8,  rows: ["hook", "dark", "docs"], cur: "dark", snz: 1, stl: 3, key: "j" },
-    { t: 5.6,  rows: ["hook", "dark", "docs"], cur: "dark", snz: 1, stl: 3, key: "z", prompt: true },
-    { t: 7.0,  rows: ["hook", "docs"], cur: "hook", snz: 2, stl: 3, key: "2", pick: true },
-    { t: 8.2,  rows: ["hook", "docs"], cur: "docs", snz: 2, stl: 3, key: "j" },
-    { t: 9.2,  rows: ["hook", "docs"], cur: "docs", snz: 2, stl: 3, key: "u", read: true },
-  ];
-  const PERIOD = 14, Y0 = 210, DY = 38, EASE = x => 1 - (1 - x) ** 3;
-  const rowsG = $("h-rows"), secG = $("h-sections"), footG = $("h-foot");
-  const els = {};
-  const txt = (parent, x, y, s, cls, fill, anchor) => {
-    const e = document.createElementNS(NS, "text");
-    e.setAttribute("x", x); e.setAttribute("y", y);
-    if (cls) e.setAttribute("class", cls);
-    if (fill) e.style.fill = fill;
-    if (anchor) e.setAttribute("text-anchor", anchor);
-    e.textContent = s; parent.appendChild(e); return e;
-  };
-  for (const id of ALL) {
-    const g = document.createElementNS(NS, "g"); rowsG.appendChild(g);
-    const r = ROWS[id];
-    els[id] = { g, num: txt(g, 66, 0, "", "num"), icon: txt(g, 104, 0, "", null, r.ic || r.c),
-      t: txt(g, 132, 0, r.t), ws: txt(g, 650, 0, r.ws, "dim"), ag: txt(g, 878, 0, r.ag, "dim"), st: txt(g, 990, 0, r.st, null, r.c) };
-  }
-  const secs = [0, 1, 2].map(() => txt(secG, 132, 0, "", "dim"));
-  function footer(items, hl, prefix) {
-    footG.textContent = "";
-    let x = 66;
-    if (prefix) { const e = txt(footG, x, 712, prefix, "hint b", C.work); x += prefix.length * 11.45 + 22; }
-    for (const [k, v] of items) {
-      const ke = txt(footG, x, 712, k, "hint b", k === hl ? C.work : "#C0CAF5"); x += (k.length + 1) * 11.45;
-      const ve = txt(footG, x, 712, v, "hint", k === hl ? C.work : C.dim); x += (v.length + 2) * 11.45;
-    }
-  }
-  const idx = (st, id) => st.rows.indexOf(id);
-  const render = T => {
-    const t = T % PERIOD;
-    let i = 0; while (i + 1 < S.length && S[i + 1].t <= t) i++;
-    const cur = S[i], prev = S[Math.max(0, i - 1)];
-    const p = i === 0 ? 1 : EASE(Math.min(1, (t - cur.t) / 0.35));
-    const fadeAll = t > PERIOD - 1 ? Math.max(0, (PERIOD - t) / 0.6) : t < 0.4 && T >= PERIOD ? t / 0.4 : 1;
-    for (const id of ALL) {
-      const e = els[id], r = id === "docs" && cur.read ? docsRead : ROWS[id];
-      const a = idx(prev, id), b = idx(cur, id);
-      let y, o = 1;
-      if (b >= 0 && a >= 0) y = Y0 + (a + (b - a) * p) * DY;
-      else if (b >= 0) y = Y0 + b * DY;
-      else if (a >= 0) { y = Y0 + a * DY; o = 1 - p; }
-      else { o = 0; y = Y0; }
-      e.g.setAttribute("opacity", o * fadeAll);
-      for (const k of ["num", "icon", "t", "ws", "ag", "st"]) e[k].setAttribute("y", y + 8);
-      const n = b >= 0 ? b + 1 : a + 1;
-      e.num.textContent = String(n);
-      e.icon.textContent = r.icon === "spin" ? SPIN[Math.floor(t * 10) % 10] : r.icon;
-      e.st.textContent = r.st; e.st.style.fill = r.c;
-      const bold = r.bold ? "b" : "";
-      e.t.setAttribute("class", bold); e.st.setAttribute("class", bold);
-    }
-    const ca = idx(prev, prev.cur), cb = idx(cur, cur.cur);
-    const cy = Y0 + (ca + (cb - ca) * p) * DY - 26;
-    $("h-sel").setAttribute("transform", `translate(0 ${cy.toFixed(1)})`);
-    $("h-sel").setAttribute("opacity", fadeAll);
-    const rowsEnd = Y0 + (prev.rows.length + (cur.rows.length - prev.rows.length) * p) * DY;
-    const labels = ["▸ working · 3", `▸ snoozed · ${cur.snz}`, `▸ settled · ${cur.stl}`];
-    secs.forEach((e, k) => { e.setAttribute("y", rowsEnd + k * DY + 8); e.textContent = labels[k]; e.setAttribute("opacity", fadeAll); });
-    const keyAge = t - cur.t, showKey = cur.key && keyAge < 0.7 && i > 0;
-    $("h-key").setAttribute("opacity", showKey ? Math.min(1, (0.7 - keyAge) / 0.25) : 0);
-    $("h-keyt").textContent = cur.key || "";
-    const hl = showKey ? { s: "s", u: "u", j: "j/k", z: "z" }[cur.key] : null;
-    if (cur.prompt) footer(SNOOZE, null, `snooze "${ROWS.dark.t}"`);
-    else if (cur.pick && keyAge < 0.5) footer(SNOOZE, "2", `snooze "${ROWS.dark.t}"`);
-    else footer(FOOT, hl);
-    footG.setAttribute("opacity", fadeAll);
-  };
-  play(document.querySelector(".herdr"), render, 6);
-})();
+        const video = document.querySelector(".herdr video");
+        if (!video || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const narrow = matchMedia("(max-width: 760px)");
+        const load = () => {
+          const src = narrow.matches ? video.dataset.narrow : video.dataset.wide;
+          if (video.getAttribute("src") === src) return;
+          video.classList.remove("on");
+          video.src = src;
+        };
+        let visible = false;
+        const play = () => { if (visible) { load(); video.play().catch(() => {}); } };
+        video.addEventListener("playing", () => video.classList.add("on"));
+        narrow.addEventListener("change", play);
+        new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          if (visible) play(); else video.pause();
+        }, { threshold: 0.2 }).observe(video);
+      })();
       (() => {
   const NS = "http://www.w3.org/2000/svg";
   const $ = id => document.getElementById(id);
