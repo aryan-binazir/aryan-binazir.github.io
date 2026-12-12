@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Aryan Binazir</title>
     <meta name="description" content="Aryan Binazir, Applied AI Engineer building production LLM agent systems in Go." />
-    <meta name="theme-color" content="#08090A" />
+    <meta name="theme-color" content="#232A34" />
     <link rel="icon" type="image/x-icon" href="images/Favicon.ico" />
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,14 +13,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --bg: #08090A;
-        --panel: #0F1012;
-        --ink: #F3F4F5;
-        --gray: #8A8F98;
-        --dim: #5C6068;
-        --muted: #7A7F88;
-        --line: rgba(255, 255, 255, 0.07);
-        --line-strong: rgba(255, 255, 255, 0.12);
+        --bg: #232A34;
+        --panel: #303947;
+        --ink: #FAFBFF;
+        --gray: #D0D9E4;
+        --dim: #AEBACA;
+        --muted: #BDCADA;
+        --line: #4B596B;
+        --line-strong: #77889E;
+        --accent: #A6D5FF;
+        --diagram: #27303C;
         color-scheme: dark;
       }
 
@@ -29,7 +31,7 @@
       body { position: relative; background: var(--bg); color: var(--ink); font-family: "Onest", system-ui, sans-serif; font-size: 16px; line-height: 1.6; }
       body::before {
         content: ""; position: absolute; inset: 0 0 auto 0; height: 760px; pointer-events: none;
-        background: radial-gradient(60% 70% at 50% -10%, rgba(255, 255, 255, 0.075), transparent 70%);
+        background: radial-gradient(68% 72% at 32% -12%, #405977, transparent 90%);
       }
       a { color: inherit; text-decoration: none; }
       a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -42,19 +44,19 @@
       .top .me img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
       .top nav { display: flex; gap: 26px; }
       .top nav a { padding: 8px 0; transition: color .15s; }
-      .top nav a:hover { color: var(--ink); }
+      .top nav a:hover { color: var(--accent); }
 
       .hero { padding: clamp(48px, 12vh, 136px) 0 clamp(56px, 12vh, 112px); max-width: 860px; }
       .hero h1 { font-size: clamp(44px, 6.6vw, 88px); line-height: 1; letter-spacing: -0.04em; font-weight: 500; }
       .hero p { margin-top: 20px; max-width: 660px; font-size: 18px; color: var(--gray); text-wrap: pretty; }
-      .hero h1 + p { margin-top: 32px; color: #C3C7CD; }
+      .hero h1 + p { margin-top: 32px; color: #EEF3FA; }
       .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; font-size: 14px; font-weight: 500; }
       .cta a { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line-strong); transition: background .15s, border-color .15s; }
-      .cta a.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-      .cta a.primary:hover { background: #fff; }
+      .cta a.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+      .cta a:hover { filter: brightness(1.09); border-color: var(--accent); }
       .cta a:not(.primary):hover { background: rgba(255, 255, 255, 0.05); }
 
-      .label { font-weight: 400; display: flex; justify-content: space-between; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--gray); scroll-margin-top: 24px; }
+      .label { font-weight: 500; display: flex; justify-content: space-between; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink); scroll-margin-top: 24px; }
       .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-bottom: 120px; }
       .card { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: border-color .2s, transform .2s; }
       .card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
@@ -67,10 +69,10 @@
       .card h3 { font-size: 18px; font-weight: 500; letter-spacing: -0.015em; }
       .card .tech { font-size: 13px; color: var(--muted); margin-top: 2px; }
       .card p { color: var(--gray); margin-top: 12px; font-size: 15px; max-width: 60ch; }
-      .card .go { margin-top: 18px; font-size: 14px; }
+      .card .go { color: var(--accent); margin-top: 18px; font-size: 14px; }
       .card:not(.wide) .txt { flex: 1; display: flex; flex-direction: column; }
       .card:not(.wide) .go { margin-top: auto; padding-top: 18px; }
-      .card .go::after { content: " \2192"; color: var(--muted); }
+      .card .go::after { content: " \2192"; }
       .cycle { position: relative; }
       .cycle img { position: absolute; inset: 0; opacity: 0; animation: cycle 15s infinite; }
       .cycle img:first-child { position: static; opacity: 1; }
@@ -95,19 +97,19 @@
       .herdr video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .3s; }
       .herdr video.on { opacity: 1; }
       .keys { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; list-style: none; font-size: 13px; color: var(--muted); }
-      .keys kbd { display: inline-block; min-width: 22px; margin-right: 7px; padding: 2px 6px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 6px; background: #1B1D21; color: var(--ink); font: 500 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; text-align: center; }
+      .keys kbd { display: inline-block; min-width: 22px; margin-right: 7px; padding: 2px 6px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 6px; background: var(--diagram); color: var(--ink); font: 500 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; text-align: center; }
       .rhr text{font-family:"Onest",system-ui,sans-serif;fill:#C3C7CD}
       .rhr .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
-      .triage .media { aspect-ratio: 8 / 5; display: grid; place-items: center; padding: 20px; background: #141518; }
+      .triage .media { aspect-ratio: 8 / 5; display: grid; place-items: center; padding: 20px; background: var(--diagram); }
       .flow { width: 100%; height: 100%; overflow: visible; font-family: inherit; }
       .flow text { fill: var(--muted); font-size: 12px; }
-      .flow .name { fill: #C3C7CD; font-size: 11px; font-weight: 500; }
-      .flow .wire { fill: none; stroke: rgba(255, 255, 255, 0.09); }
-      .flow .box { fill: var(--panel); stroke: rgba(255, 255, 255, 0.12); transition: stroke .3s; }
-      .flow .box.busy { stroke: rgba(255, 255, 255, 0.34); }
-      .flow .box.slow { stroke: rgba(232, 176, 75, 0.6); }
+      .flow .name { fill: var(--ink); font-size: 11px; font-weight: 500; }
+      .flow .wire { fill: none; stroke: var(--line-strong); }
+      .flow .box { fill: var(--panel); stroke: var(--line-strong); transition: stroke .3s; }
+      .flow .box.busy { stroke: var(--accent); }
+      .flow .box.slow { stroke: #CE8520; }
       .flow .dlq { stroke-dasharray: 3 3; }
-      .flow .bar { fill: rgba(255, 255, 255, 0.45); }
+      .flow .bar { fill: var(--accent); }
       .flow .bar.slow { fill: #E8B04B; }
 
       footer { border-top: 1px solid var(--line); }
@@ -160,7 +162,6 @@
           body::before { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 720px; }
           .label { position: relative; border-top-color: transparent; }
           .label::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--line-strong); transform-origin: 0 50%; animation: grow linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
-          .card { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -210,7 +211,7 @@
                 <rect class="box" data-c="2" x="320" y="154" width="148" height="40" rx="9" /><text x="354" y="176">consumer 3</text><rect class="bar" data-b="2" x="354" y="183" width="0" height="2" rx="1" />
                 <rect class="box dlq" x="320" y="222" width="148" height="50" rx="9" /><text x="332" y="240">dead letter store</text>
                 <g class="msgs"></g>
-                <rect x="8" y="287" width="12" height="8" rx="2" fill="#E6E8EB" /><text x="26" y="295">message</text>
+                <rect x="8" y="287" width="12" height="8" rx="2" fill="var(--accent)" /><text x="26" y="295">message</text>
                 <rect x="96" y="287" width="12" height="8" rx="2" fill="#E8B04B" /><text x="114" y="295">slow</text>
                 <rect x="160" y="287" width="12" height="8" rx="2" fill="#E5604D" /><text x="178" y="295">poison pill</text>
               </svg>
@@ -312,7 +313,7 @@
         if (!svg) return;
         const NS = "http://www.w3.org/2000/svg";
         const layer = svg.querySelector(".msgs");
-        const COLOR = { n: "#E6E8EB", s: "#E8B04B", p: "#E5604D" };
+        const COLOR = { n: "var(--accent)", s: "#E8B04B", p: "#E5604D" };
         const PATTERN = "nnsnnnpnnnnn";
         const GAP = 0.9, LANE = 2, GO = 0.8, WORK = 1, SLOW = 5, FADE = 0.4;
         const consumers = [46, 110, 174].map((y, i) => ({
